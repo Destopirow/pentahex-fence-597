@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If referring to this result, please cite the versioned preprint."
+title: "The maximum pentahex fence encloses 597 hexagons"
+authors:
+  - family-names: Destopirow
+version: "0.1"
+date-released: "2026-12-13"
+url: "https://github.com/Destopirow/pentahex-fence-597"
+repository-code: "https://github.com/Destopirow/pentahex-fence-597"
+abstract: "Using the 22 free pentahexes once, the largest bounded connected region on the hexagonal tiling has exactly 597 empty cells. The proof combines a coordinate witness, six-sector area bounds, a finite integer certificate and a forced occupied interior cell."
+keywords:
+  - pentahex fences
+  - polyhexes
+  - hexagonal tiling
+  - discrete geometry
+  - computer-assisted proof
+preferred-citation:
+  type: unpublished
+  title: "The maximum pentahex fence encloses 597 hexagons"
+  authors:
+    - family-names: Destopirow
+  year: 2026
+  date-published: "2026-12-13"
+  version: "0.1"
+  url: "https://github.com/Destopirow/pentahex-fence-597"
+  notes: "Research coordination and release: Destopirow. Prepared with GPT-6.3 Astra and ChatGPT; not peer reviewed."

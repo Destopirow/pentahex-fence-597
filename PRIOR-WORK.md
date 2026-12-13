@@ -1,0 +1,16 @@
+# Prior work and scope of the literature check
+
+Checked 2026-12-13. The target is the exact optimum for the largest single bounded component on the hexagonal tiling, with all 22 distinct **free pentahexes** available. This excludes the square-grid hexomino problem and objectives such as total holes, rectangular tilings, and Heesch numbers.
+
+| Source | What it establishes |
+| --- | --- |
+| [Langlois-Rémillard, Raphael, and Roldán, *Insights from a workshop on gamification of research in mathematics and computer science*, §3.6](https://arxiv.org/html/2411.10207v1#S3.SS6), arXiv v1 deposited November 2024 | Describes a game version with the same 22 pentahexes and says the maximum is unknown. The game setting is not itself a complete formal statement of our static optimization problem. |
+| [Langlois-Rémillard, Müßig, and Roldán, *Extremal fences with polyforms*, Theorem 1](https://arxiv.org/html/2607.22379v1#S1), [German journal version](https://doi.org/10.1515/dmvm-2025-0056) | Exact optima for the seven tetrahexes (35 cells) and twelve hexiamonds (116 cells); not the 22-pentahex result. |
+| [Langlois-Rémillard et al., *Optimal Polyomino Fences*, §§2, 4, 8](https://arxiv.org/html/2611.16883v1#S8), arXiv v1 deposited November 12, 2026 | Develops boundary walks, reference polygons and integer search for related fences. Explicitly lists the 22-pentahex optimum as open. Its square-grid **hexomino** result concerns 35 different square-grid pieces, not pentahexes. |
+| [Optimal Polyomino Fences companion code at checked revision](https://github.com/PhoenixSmaug/Polyomino-Fences/tree/3f0446fe08d5ec34e97ce82a248be74753ba3dee) and [Fence Challenge interactive labs at checked revision](https://github.com/ErikaRoldanRoa/fence-challenge/tree/c6c18e34c4728d214166e2d22d6a56be2269ec13) | Checked for a later exact result, earlier 597-cell witness, or comparable upper bound. The [November 30 update](https://github.com/PhoenixSmaug/Polyomino-Fences/commit/3f0446fe08d5ec34e97ce82a248be74753ba3dee) corrects tetrahex/hexiamond counts; the [November 19 record update](https://github.com/PhoenixSmaug/Polyomino-Fences/commit/1d7819541b23f223b50b486a366b2cedb899c21c) is for square-grid hexominoes. The [hex lab data](https://github.com/ErikaRoldanRoa/fence-challenge/blob/c6c18e34c4728d214166e2d22d6a56be2269ec13/hex-lab/data/orders.js#L1-L13) refer to seven tetrahexes, with best area 35. |
+
+Searches covered indexed papers and preprints, the authors' public materials and linked repositories, and combinations of *pentahex fence*, *polyhex fence*, *22 pentahexes*, *597/598*, and corresponding French/German terms. We did not find an earlier public exact determination of this same optimum in the reviewed sources. This is a scoped literature check, not a guarantee that no unpublished result or unindexed public note exists.
+
+**Method attribution.** Reference vectors and area corrections for polyform fences are prior methodology. The finite six-sector/parity bound and the last forced-occupied-cell exclusion are the proof steps used for this pentahex instance. The preprint does not claim a first general reference-polygon method or settle the related heptiamond problem.
+
+**中文说明：**前人已公开提出同一道五连六边形围栏题，也证明了四连六边形等相邻问题。检索中未找到同一 22 块问题的 597 格精确解；不以此断言绝对首创。各项先行工作与本文的证明方法已分别标注。

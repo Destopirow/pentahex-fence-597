@@ -1,0 +1,325 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage[colorlinks=true,allcolors=blue,pdftitle={The maximum pentahex fence encloses 597 hexagons},pdfauthor={Destopirow}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The maximum pentahex fence encloses 597 hexagons}
+\author{Destopirow (research coordination and release)}
+\date{13 December 2026 \quad $\cdot$ \quad Research preprint, version 0.1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Use each of the 22 free pentahexes once on the regular hexagonal tiling.
+The largest attainable bounded connected region of empty cells has area 597.
+An explicit placement attains 597. For the upper bound we compress a
+cycle of occupied cell centers to a midpoint polygon. A six-sector
+area inequality, parity, and finite integer dynamic programming leave
+one case that could enclose 598 lattice points. In that case a forced
+pentahex occupies at least one of the points. We give executable
+certificates for both bounds.
+\end{abstract}
+
+\section{Statement and prior work}
+A pentahex is an edge-connected union of five cells of the unit hexagonal
+tiling. The 22 free pentahexes are its translation, rotation, and
+reflection classes. A fence uses each class once with pairwise
+disjoint cell sets and with edge-connected occupied union. We count
+only the largest finite edge-connected component of empty cells,
+not the sum of the areas of any separate holes. In the hexagonal
+tiling, two distinct cells incident to a common vertex also share
+an edge, so this count is unchanged by allowing vertex contact.
+Pieces not on the boundary of the counted region can be attached
+outside it.
+
+\begin{theorem}
+The maximum area of a pentahex fence is \(597\) unit hexagons.
+\end{theorem}
+
+Langlois-R\'emillard, Raphael, and Rold\'an described a game version of the 22-piece pentahex challenge with an unknown maximum in Section 3.6 of \cite{workshop}. Langlois-R\'emillard, M\"u{\ss}ig, and Rold\'an determined the seven
+tetrahex optimum \(35\) and the twelve hexiamond optimum \(116\)
+by integer linear programming \cite{extremal}. Langlois-R\'emillard
+et al.\ developed boundary, reference-vector, and dynamic-programming
+methods for related fences and explicitly listed the 22-pentahex
+optimum as unknown in Section 8 of \cite{optimal}. Our midpoint vectors,
+shoelace corrections and angular ordering follow the reference-polygon
+framework in their Section 4. The new steps for this instance are the
+six-sector area loss, sector-load parity, and exclusion by a forced
+occupied center inside a lattice cycle counted by Pick's theorem. We did not find an
+earlier exact determination of this pentahex optimum in the sources
+checked. This is not a claim of exhaustive priority.
+
+\section{The 597 construction}
+The accompanying \texttt{layout597.json} lists five axial coordinates
+for each of the 22 pieces. The verifier enumerates free pentahexes
+by successive neighbor additions, normalizing modulo translation and
+the 12 dihedral symmetries. It matches the multiset of placed shapes,
+checks 110 distinct occupied cells and a connected wall, and fills from
+the outside in an axial bounding box padded beyond the wall. The box
+boundary belongs to the unbounded component. The remaining empty cells
+form a single connected component of size 597.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.55\linewidth]{figures/layout597.pdf}
+\caption{The coordinate witness. The 22 colored pieces surround the light
+component of 597 empty cells. The machine-readable coordinates, rather
+than the drawing, certify the construction.}
+\end{figure}
+
+\section{From an empty component to a midpoint polygon}
+
+Cell centers form a triangular lattice. Use axial coordinates with
+counterclockwise unit steps
+\[
+ d_0=(1,0),\ d_1=(0,1),\ d_2=(-1,1),\
+ d_3=(-1,0),\ d_4=(0,-1),\ d_5=(1,-1).
+\]
+Areas in these coordinates are divided by the area of a
+fundamental parallelogram. Write \(x\wedge y=\det(x,y)\).
+
+\begin{lemma}\label{ring}
+For a finite empty component \(X\), there is a counterclockwise simple
+cycle \(\Gamma\) of occupied neighboring centers enclosing \(X\)
+which visits each piece it meets in one consecutive run. The internal
+path of a run can be replaced by any simple path of that piece
+between the same two contact centers.
+\end{lemma}
+\begin{proof}
+Choose a center \(o\in X\). Along the outer boundary of the union of
+the cells of \(X\), each edge has an occupied cell on the other side.
+The occupied centers recorded at consecutive boundary edges are
+equal or adjacent: at a honeycomb vertex all three incident cells
+are pairwise edge-neighbors. Joining these centers gives an occupied
+closed walk of nonzero winding about \(o\). Indeed, the outer boundary
+can be moved onto this walk within the recorded occupied cells and
+their common sides, which avoid \(o\).
+
+Choose a nonzero-winding occupied walk minimizing the number of edges
+crossing between pieces. A walk within one piece has zero winding:
+the six lattice rays from \(o\) would otherwise meet the walk, and
+each meeting forces a distinct occupied lattice vertex along that ray.
+A piece has only five centers. This ray argument uses the planarity
+of the triangular-lattice neighbor graph and the fact that \(o\)
+is not occupied.
+
+If one piece has two separate runs, join centers of the two runs by
+a path within that piece. Splitting the walk along this path gives two
+closed walks whose winding numbers sum to the original winding number.
+Each has strictly fewer crossings, a contradiction. Replace each
+run by a simple internal path. The change has zero winding because
+it is supported within one piece. Different runs now have disjoint
+vertex sets; neighbor edges cannot cross transversely, so the
+result is a simple cycle. Orient it positively and, for this
+orientation, continue to allow the indicated path replacements.
+Any free neighbor-path from \(o\) stays inside the cycle, since it
+cannot cross its occupied edges. Thus the entire component lies inside.
+\end{proof}
+
+For a run let \(p,q\) be its entry and exit centers, let \(u,z\) be
+the incoming and outgoing unit contact steps in the direction of the
+cycle, and put \(v=q-p\). For an internal path \(p=x_0,\ldots,x_k=q\)
+let
+\[
+ t=\sum_{a=0}^{k-1}(x_a-p)\wedge(x_{a+1}-p).
+\]
+Choose a path minimizing \(t-k\) for these endpoints, as
+Lemma~\ref{ring} permits. Join the contact midpoints
+\(p-u/2\) and \(q+z/2\). At twice the coordinate scale the chord is
+\(w=2v+u+z\). Set
+\[
+ c=4(t-k-1)+2u\wedge v+2v\wedge z+u\wedge z.
+\]
+Write \(D\) for the signed doubled area of the closed polygon formed
+by the doubled midpoint chords, and \(I\) for the number of lattice
+centers strictly inside the simple center cycle. Then
+\begin{equation}\label{pick}
+ I=1+\frac{D+\sum c}{8}.
+\end{equation}
+Indeed, the local signed doubled area between the midpoint chord and
+the bent midpoint-to-midpoint path is
+\(t+(u\wedge v+v\wedge z)/2+(u\wedge z)/4\) at the original
+scale. The reference polygon's area is \(D/8\). Pick's theorem
+subtracts half the number of boundary lattice points, which is
+half the number of steps of the simple center cycle.
+The runs account for \(k+1\) steps each, including one crossing.
+These are the terms in \(c\). The area of \(X\) is at most \(I\);
+occupied centers inside the cycle must be subtracted.
+
+\section{Six-sector area loss}
+Express \(w=a d_s+b d_{s+1}\) in its closed sector, with
+\(a,b\geq 0\), indices modulo six. For an axis vector choose either
+adjacent sector; a zero vector makes no contribution. Put
+\[
+ \ell=a+b,\quad m=\min(a,b),\quad
+ L=\sum\ell,\quad M=\sum m,\quad
+ B=\sum\bigl(c-m(\ell-2m)\bigr).
+\]
+Equivalently, for \(w=(x,y)\), \(\ell\) and \(m\) are the maximum
+and minimum of \(|x|,|y|,|x+y|\), respectively. Let \(M_s\) be
+the sum of \(m\) in sector \(s\).
+
+For closed polygons with a fixed multiset of vectors, the signed area
+is maximized when they are in cyclic angular order. To see this,
+maximize over all permutations. If three cyclically ordered vertices
+have negative orientation, swapping the two successive subpaths
+between them increases the signed doubled area by minus twice the
+determinant of the two subpath displacements. Thus a maximizer has
+all triples nonnegatively oriented. In the noncollinear case every
+directed side then has all vertices in its left closed half-plane.
+After merging collinear steps, the path traces the convex boundary
+in angular order. It cannot trace it twice, since a triple taken
+across the two traversals would have negative orientation. The
+collinear case has zero area.
+
+On the ordered polygon, replace each chord in a sector by an
+\(a\)-step side followed by a \(b\)-step side and sort the elementary
+directions within that sector. This increases the signed doubled
+area by
+\[
+ \sum_i a_i b_i+2\sum_{i<j} b_i a_j
+ \ \geq\ \sum_i m_i(\ell_i-2m_i)+M_s^2
+\]
+in that sector. The first term follows by the shoelace formula and
+the second by adjacent exchanges of direction, since
+\(d_s\wedge d_{s+1}=1\). For the inequality use
+\(a_i b_i=m_i(\ell_i-2m_i)+m_i^2\) and \(b_i a_j\geq m_i m_j\).
+
+The merged polygon has at most six sides and perimeter \(L\) in
+unit neighbor-step lengths. Its signed doubled area is at most
+\(L^2/6\) in lattice units, by the regular-hexagon perimeter bound.
+One can also see this directly: for opposite side-length sums
+\(X_0,X_1,X_2\) and initial opposite difference \(d\), closure forces
+the three differences to be \(d,-d,d\). The shoelace formula
+gives doubled area
+\((X_0X_1+X_1X_2+X_2X_0-d^2)/2\), at most \(L^2/6\).
+Consequently \eqref{pick} yields
+\begin{equation}\label{sector}
+ 48I\leq 48+L^2-6\sum_s M_s^2+6B
+       \leq 48+L^2-M^2+6B.
+\end{equation}
+
+\section{Integer certificate and contact parity}
+
+For each free shape, enumerate all contact endpoints, internal
+simple paths, and neighbor steps such that the adjacent exterior
+center at each contact is outside that shape. Include the option
+to skip a shape. No global overlap tests are used for the upper
+bound; forgetting them only enlarges the search space.
+If \(u=d_i\) and \(z=d_j\), let \(r\) be the representative
+of \(j-i\) in \(\{0,\ldots,5\}\).
+Call an option \emph{normal} if either \(r=0\) and \(m\) is even,
+or \(r=1\), \(m\) is odd, and the chord is strictly inside
+the sector between \(u\) and \(z\).
+
+The first table stores, for each \((L,M)\), the greatest \(B\)
+attainable by choosing options on the shapes processed so far.
+It starts at \((0,0,0)\); for each shape add each local
+\((\ell,m,c-m(\ell-2m))\), keeping the maximum for identical
+\((L,M)\). Each table update is an integer maximum over a finite list.
+The sum of per-shape maximum lengths is 178.
+For \(L<178\) the biggest right-hand side of the second inequality
+in \eqref{sector} is \(28595<48\cdot598\).
+
+At \(L=178\) each shape must be used at its maximum length.
+A second table uses only these options and indexes them by
+\((M,R,E)\), where \(R=\sum r\bmod12\) and \(E\) is the
+logical OR of abnormal-option flags. As adjacent contact directions
+agree, \(R\equiv0\bmod6\). The only resulting key whose crude bound
+can reach \(48\cdot598\) is
+\[
+ (M,R,E)=(36,6,0),\quad B\leq-278,\qquad
+ 48+178^2-36^2+6(-278)=28768.
+\]
+Every turn in this key is a forward step on the cyclic set of
+directions. The number of forward steps in each sector is the same,
+and odd, because the total is \(6\bmod12\). All straight-step
+contributions to \(M_s\) are even and the turns contribute an odd
+number in their own sectors. Hence all six \(M_s\) are odd; since
+their sum is 36, \(\sum_s(M_s-6)^2\geq6\). This subtracts 36 from
+\(28768\) in \eqref{sector}. Thus \(I\leq598\), and to have
+\(I\geq598\) in the surviving key requires \(B\geq-282\).
+\texttt{sector\_ub.py} regenerates the complete numerical table
+\texttt{sector\_dp.json}.
+
+\section{A forced occupied interior cell}
+
+Let \(U\) be the shape represented by
+\(\{(0,0),(0,1),(1,-1),(1,1),(2,-1)\}\).
+We use the surviving key to force a particular geometric use of
+\(U\). Among normal maximum-length options, every shape has
+\(r\in\{0,1\}\). For each shape let \(g=\min(m-r)\) over these
+options. The local table, independently enumerated by \texttt{exclude598.py},
+has the following grouped form. Here \(b_r\) is the
+greatest \(c-m(\ell-2m)\) when \(m-r=g\) and the turn is \(r\).
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+\(g\) & Number of shapes & Sum of \(b_0\) & \(b_1-b_0\) per shape\\
+\midrule
+0 & 10 & \(-120\) & 1\\
+2 & 9 & \(-176\) & 9\\
+4 & 3 & \(-60\) & 17\\
+\midrule
+  & 22 & \(-356\) (total) & \\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular \(\sum g=30\). The actual total turn count is
+nonnegative and is \(6\bmod12\); since \(M=36\), it is exactly six,
+and every shape takes \(m-r=g\). If even one \(g=0\) shape
+turns, the six turns give
+\(B\leq -356+1+3\cdot17+2\cdot9=-286\), too small.
+The largest possible \(B\) without a \(g=0\) turn is \(-278\).
+The shape \(U\) has \(g=0\), so it goes straight with \(m=0\).
+Its own maximum contribution to \(B\) is \(-4\). The remainder
+can contribute at most \(-274\), so \(U\)'s contribution is at
+least \(-8\) in an \(I\geq598\) case.
+
+Normalize the incoming step of \(U\) to \(d_0\) and its entry to the
+origin. The local enumeration retains exactly two placements,
+both with the unique internal path
+\[
+ (0,0),\quad(1,-1),\quad(2,-1),\quad(2,0).
+\]
+The fifth occupied center is either \((0,1)\) or \((1,1)\).
+In the first case its edge to the entry center points strictly
+into the interior angle at the entry. The incoming direction is
+\((1,0)\), the outgoing direction at that vertex is \((1,-1)\),
+and the ray to \((0,1)\) is strictly to the left of both.
+In the second case the edge from the exit center to \((1,1)\)
+is strictly left of the incoming \((0,1)\) and outgoing \((1,0)\)
+directions there. No other edge of the triangular-lattice cycle
+can cross that ray segment in its interior, and the fifth center
+is not on the cycle, since its only run in \(U\) uses the four
+listed centers. Thus the fifth center is strictly inside.
+
+If \(I\leq597\), the free region already has at most 597 cells.
+Otherwise \(I=598\) and the forced occupied center gives at most
+\(I-1=597\) free centers. Together with the coordinate witness,
+this proves the theorem.
+
+\paragraph{Reproducibility and provenance.}
+The only finite enumerations are the local shape/contact enumeration,
+the integer tables, and the witness flood-fill. The Python 3 source,
+data, and expected outputs are included. No floating-point computation
+is used in the proof checks. This AI-assisted preprint was prepared
+with GPT-6.3 Astra and ChatGPT at Destopirow's request. It has not
+been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{workshop}
+A. Langlois-R\'emillard, \'{E}. Raphael, and \'{E}. Rold\'an,
+\emph{Insights from a workshop on gamification of research in mathematics and computer science},
+\href{https://arxiv.org/abs/2411.10207}{arXiv:2411.10207}, Section 3.6.
+\bibitem{extremal}
+A. Langlois-R\'emillard, M. N. M\"u{\ss}ig, and \'{E}. Rold\'an,
+\emph{Extremal fences with polyforms}, \href{https://arxiv.org/abs/2607.22379}{arXiv:2607.22379} (2026).
+\bibitem{optimal}
+A. Langlois-R\'emillard et al.,
+\emph{Optimal Polyomino Fences}, \href{https://arxiv.org/abs/2611.16883}{arXiv:2611.16883} (2026),
+especially Sections 2, 4 and 8.
+\end{thebibliography}
+\end{document}
+
